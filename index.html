@@ -1,53 +1,246 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whatsapp Chat Now</title>
-    <link rel="shortcut icon" href="https://cdn3.iconfinder.com/data/icons/social-network-30/512/social-01-512.png"
-        type="image/x-icon">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="assets/css/intlTelInput.css">
-    <style>
-        .iti__flag {
-            background-image: url("assets/img/flags.png");
-        }
-
-        @media (-webkit-min-device-pixel-ratio: 2),
-        (min-resolution: 192dpi) {
-            .iti__flag {
-                background-image: url("assets/img/flags@2x.png");
-            }
-        }
-    </style>
-    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wa-chatnow · Alat Saku Link WA UMKM Indonesia</title>
+  <meta name="description" content="Buat tautan resmi wa.me, pratinjau pesan WhatsApp, dan kartu QR siap cetak untuk UMKM Indonesia. 100% di browser tanpa server.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.js"></script>
 </head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>wa-chatnow</h1>
+        <p class="brand-sub">Alat saku link &amp; QR WhatsApp untuk UMKM Indonesia</p>
+      </div>
+      <p class="privacy-note" aria-label="Catatan privasi">
+        <svg class="privacy-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+          <rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Diproses di HP ini · Data tidak dikirim ke server</span>
+      </p>
+    </header>
 
-<body class="text-center">
+    <main class="workspace">
+      <section class="panel panel-form" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-title">1. Nomor &amp; Pesan Pembuka</h2>
 
-    <form class="form-signin" method="POST" action="chat-now">
-        <img class="mb-4" src="https://cdn3.iconfinder.com/data/icons/social-network-30/512/social-01-512.png" alt=""
-            width="72" height="72">
-        <br>
-        <label for="phone" class="h3 mb-3 font-weight-normal">Input WA Number</label>
-        <input type="tel" id="phone" class="form-control" name="phone" required autofocus>
-        <br> <br>
-        <button class="btn btn-lg btn-success" type="submit">Chat Now</button>
-        <p class="mt-5 mb-3 text-muted">&copy; 2020 <a href="https://github.com/khorihutama">@khorihutama</a></p>
-    </form>
-    <script src="assets/js/intlTelInput.js"></script>
-    <script>
-        var input = document.querySelector("#phone");
-        window.intlTelInput(input, {
-            initialCountry: "ID",
-            nationalMode:true,
-            hiddenInput: "full_phone",
-            utilsScript: "assets/js/utils.js?1590403638580"
-        });
-    </script>
+          <div class="field-group">
+            <label for="phone-input" class="field-label">Nomor WhatsApp Tujuan</label>
+            <div class="phone-row">
+              <div class="phone-input-wrap">
+                <span class="phone-prefix" aria-hidden="true">+62</span>
+                <input
+                  id="phone-input"
+                  class="phone-input"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="0812-3456-7890 atau tempel chat..."
+                  aria-describedby="phone-status"
+                >
+              </div>
+              <button id="paste-btn" class="btn btn-secondary btn-paste" type="button">
+                Tempel
+              </button>
+            </div>
+            <p id="phone-status" class="phone-status phone-status--idle" aria-live="polite">
+              Masukkan nomor WhatsApp tujuan (contoh: 0812-3456-7890).
+            </p>
+          </div>
+
+          <div class="field-group field-group--message">
+            <div class="message-head">
+              <label for="message-input" class="field-label">
+                Pesan Pembuka <span class="label-optional">(opsional)</span>
+              </label>
+              <div class="format-toolbar" role="group" aria-label="Format teks WhatsApp">
+                <button
+                  type="button"
+                  class="btn-fmt"
+                  data-format="bold"
+                  aria-label="Tebal (*teks*)"
+                  title="Tebal (*teks*)"
+                ><strong>B</strong></button>
+                <button
+                  type="button"
+                  class="btn-fmt"
+                  data-format="italic"
+                  aria-label="Miring (_teks_)"
+                  title="Miring (_teks_)"
+                ><em>I</em></button>
+                <button
+                  type="button"
+                  class="btn-fmt"
+                  data-format="strike"
+                  aria-label="Coret (~teks~)"
+                  title="Coret (~teks~)"
+                ><s>S</s></button>
+              </div>
+            </div>
+
+            <div class="template-bar" role="group" aria-label="Template pesan UMKM">
+              <button type="button" class="chip" data-template="kosong" aria-pressed="true">Kosong</button>
+              <button type="button" class="chip" data-template="order" aria-pressed="false">Order Barang</button>
+              <button type="button" class="chip" data-template="tanya" aria-pressed="false">Tanya Harga</button>
+              <button type="button" class="chip" data-template="booking" aria-pressed="false">Booking Jasa</button>
+              <button type="button" class="chip" data-template="komplain" aria-pressed="false">Komplain</button>
+            </div>
+
+            <textarea
+              id="message-input"
+              class="message-input"
+              rows="5"
+              placeholder="Tulis pesan pembuka di sini, atau ketuk salah satu template di atas..."
+            ></textarea>
+            <p class="field-hint">
+              Format otomatis mengikuti WhatsApp: <code>*tebal*</code>, <code>_miring_</code>, <code>~coret~</code>.
+            </p>
+          </div>
+        </section>
+
+      <section class="panel panel-result result-panel" aria-labelledby="result-heading">
+        <h2 id="result-heading" class="section-title">2. Pratinjau &amp; Hasil Link</h2>
+
+        <div class="wa-preview" aria-label="Pratinjau gelembung chat WhatsApp">
+          <div class="wa-preview-bar">
+            <span class="wa-avatar" aria-hidden="true">WA</span>
+            <div class="wa-contact">
+              <span id="preview-recipient" class="wa-contact-name">Nomor tujuan belum diisi</span>
+              <span class="wa-contact-sub">Pratinjau pesan keluar</span>
+            </div>
+          </div>
+          <div class="wa-preview-canvas">
+            <div id="preview-bubble" class="wa-bubble wa-bubble--empty">
+              <p class="wa-bubble-placeholder">Chat akan terbuka tanpa teks pembuka.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="link-box-group">
+          <span class="link-box-label">Tautan resmi wa.me</span>
+          <output id="wa-link-output" class="wa-link-output wa-link-output--empty" for="phone-input message-input">
+            Lengkapi nomor WA minimal 9 digit setelah +62 untuk membuat tautan otomatis.
+          </output>
+        </div>
+
+        <div class="action-stack">
+          <button id="copy-link-btn" class="btn btn-primary btn-copy" type="button" disabled>
+            Salin Link
+          </button>
+          <div class="action-row">
+            <a
+              id="open-wa-btn"
+              class="btn btn-secondary btn-disabled"
+              aria-disabled="true"
+              tabindex="-1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Buka WA</a>
+            <button id="open-qr-btn" class="btn btn-secondary" type="button" disabled>
+              QR Siap Cetak
+            </button>
+          </div>
+        </div>
+        <p id="action-feedback" class="action-feedback" aria-live="polite"></p>
+      </section>
+
+      <section class="panel panel-history history-section" aria-labelledby="history-heading">
+        <div class="history-head">
+          <div class="history-title-wrap">
+            <h2 id="history-heading" class="section-title">Riwayat Terakhir</h2>
+            <span id="history-count" class="history-count">0/5</span>
+          </div>
+          <button id="clear-history-btn" class="btn-text-danger" type="button" hidden>
+            Hapus Riwayat
+          </button>
+        </div>
+        <div id="history-container" class="history-container" aria-live="polite">
+          <p class="history-empty">
+            Belum ada tautan tersimpan. Ketuk Salin Link untuk menyimpan hingga 5 tautan terakhir di perangkat ini.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Menggunakan tautan resmi Click-to-Chat <code>wa.me</code>. Bukan WA API atau bot; tidak mengirim pesan otomatis dan tidak menyimpan data di server.
+      </p>
+    </footer>
+  </div>
+
+  <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-dialog-title">
+    <div class="qr-dialog-inner">
+      <div class="qr-dialog-head">
+        <h2 id="qr-dialog-title" class="section-title">Kartu QR Siap Cetak</h2>
+        <button id="close-qr-icon-btn" class="btn-icon-close" type="button" aria-label="Tutup panel QR">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="qr-dialog-body">
+        <div class="qr-preview-wrap">
+          <canvas
+            id="qr-poster-canvas"
+            class="qr-poster-canvas"
+            width="1080"
+            height="1350"
+            aria-label="Pratinjau kartu QR WhatsApp siap cetak"
+          ></canvas>
+          <p id="qr-error" class="qr-error" role="alert" hidden></p>
+        </div>
+
+        <div class="qr-controls">
+          <div class="field-group">
+            <label for="qr-store-input" class="field-label">
+              Nama Toko <span class="label-optional">(opsional)</span>
+            </label>
+            <input
+              id="qr-store-input"
+              class="text-input"
+              type="text"
+              maxlength="48"
+              placeholder="Contoh: Kopi Sudut"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="qr-cta-input" class="field-label">Judul / Ajakan</label>
+            <input
+              id="qr-cta-input"
+              class="text-input"
+              type="text"
+              maxlength="64"
+              value="Scan untuk Pesan / Komplain via WA"
+            >
+          </div>
+
+          <label class="checkbox-row" for="qr-show-phone">
+            <input id="qr-show-phone" type="checkbox" checked>
+            <span>Tampilkan nomor cadangan di bawah QR</span>
+          </label>
+
+          <div class="qr-actions">
+            <button id="download-qr-btn" class="btn btn-primary" type="button">
+              Unduh PNG
+            </button>
+            <button id="close-qr-btn" class="btn btn-secondary" type="button">
+              Tutup
+            </button>
+          </div>
+          <p class="field-hint">
+            Resolusi 1080×1350 px tanpa watermark. Cocok untuk stiker kasir, meja, atau kartu paket.
+          </p>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
-
 </html>

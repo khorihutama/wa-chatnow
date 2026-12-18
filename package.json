@@ -1,18 +1,22 @@
 {
-  "name": "wa-message",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "wa-chatnow",
+  "version": "2.0.0",
+  "description": "Alat saku pembuat tautan resmi wa.me dan kartu QR siap cetak untuk UMKM Indonesia (100% statis di browser).",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test test/*.test.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "express": "^4.17.1"
-  },
+  "keywords": [
+    "whatsapp",
+    "wa.me",
+    "click-to-chat",
+    "qr-code",
+    "umkm"
+  ],
+  "author": "khorihutama",
+  "license": "MIT",
   "engines": {
-    "node": "12.18.x"
+    "node": ">=20.0.0"
   }
 }
